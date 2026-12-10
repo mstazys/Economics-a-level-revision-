@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A-level Economics revision</title>
+<meta name="claude:search" content="A revision website for Edexcel A-level Economics A, covering all four themes with topic notes, key diagrams, formulas, flashcards and a self-marking quiz. Opens with an interactive supply and demand graph where you shift curves and add a tax. Styled like graph paper marked in red pen. Also a study guide, revision notes and exam technique page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a sharp, encouraging revision coach; clear and exam-focused.
+   IDEA: an economist's graph-paper exercise book, marked in red pen with highlighter.
+   PICTURE: a live supply-and-demand diagram you push around, with surplus and tax areas shaded.
+   COLOUR and TYPE: white graph paper, ink blue curves, red pen accent, yellow highlighter; Archivo + Source Sans 3.
+   LAYOUT: sticky section links, hero diagram, then themes, diagrams, formulas, flashcards, quiz, technique. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f151c);--ink:light-dark(#15202b,#e7edf3);--mut:light-dark(#566270,#9aa8b6);--line:light-dark(#dfe6ee,#243241);--grid:light-dark(#e9f0f7,#18222d);--pen:light-dark(#d7263d,#ff5d70);--blue:light-dark(#1f5fbf,#7fb2ff);--hi:light-dark(#ffe46b,#7a6510);--card:light-dark(#f6f9fc,#151e28);--ok:light-dark(#1d7a46,#5fd394)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);max-width:68ch;margin:0 0 1.4em}
+.hl{background:linear-gradient(transparent 55%,var(--hi) 55%)}
+button,input,select{font:inherit;color:inherit}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;font-weight:600}
+.btn.pri{background:var(--pen);border-color:var(--pen);color:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:6px max(5vw,16px);max-width:1240px;margin:0 auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px;white-space:nowrap;font-size:15px}
+nav a:hover{background:var(--card)}nav a.brand{color:var(--pen);font-family:Archivo;font-weight:800}
+</style>
+<nav><div class="scroll">
+<a class="brand" href="#top">Econ revision</a><a href="#papers">Papers</a><a href="#themes">Themes</a><a href="#diagrams">Diagrams</a><a href="#formulas">Formulas</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz</a><a href="#technique">Exam technique</a>
+</div></nav>
+
+<style>
+.hero{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(34px,5.2vw,52px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--pen)}
+.spec{display:inline-block;font-weight:700;color:var(--pen);border:2px solid var(--pen);border-radius:6px;padding:2px 10px;margin-bottom:14px;transform:rotate(-1.5deg);font-size:15px}
+.lab{background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 10px 30px -18px #0005}
+.lab svg{width:100%;height:auto;display:block}
+.ctrls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+.ctrls label{font-size:14px;font-weight:600;display:block}
+.ctrls input{width:100%;accent-color:var(--pen);height:32px}
+.read{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:6px;color:var(--mut)}.read b{color:var(--ink);white-space:nowrap}
+.say{font-size:15px;margin:8px 0 0;min-height:3em}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.ctrls{grid-template-columns:1fr}}
+</style>
+<header class="band hero" id="top"><div class="wrap hgrid">
+<div>
+<span class="spec">Pearson Edexcel · Economics A (9EC0)</span>
+<h1>Revise A-level Economics <em>by doing it</em></h1>
+<p class="lead">Notes for all four themes, the diagrams examiners expect, every formula, flashcards and a quiz that marks itself. Start by pushing the market around: shift demand or supply, or add a tax, and watch price, quantity and welfare change.</p>
+<a class="btn pri" href="#themes" style="display:inline-flex;align-items:center;text-decoration:none">Start revising</a>
+<a class="btn" href="#quiz" style="display:inline-flex;align-items:center;text-decoration:none;margin-left:6px">Test yourself</a>
+</div>
+<div class="lab">
+<svg id="sd" viewBox="0 0 400 320" role="img" aria-label="Interactive supply and demand diagram"></svg>
+<div class="ctrls">
+<label>Demand shift <input type="range" id="dS" min="-25" max="25" value="0"></label>
+<label>Supply shift <input type="range" id="sS" min="-25" max="25" value="0"></label>
+<label>Indirect tax per unit <input type="range" id="tS" min="0" max="30" value="0"></label>
+</div>
+<div class="read" id="read"></div>
+<p class="say" id="say"></p>
+</div>
+</div></header>
+
+<style>
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:Archivo;font-size:15px}
+td.n{text-align:right;white-space:nowrap}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:700;white-space:normal}.stack td:empty{display:none}}
+.note{font-size:14px;color:var(--mut)}
+</style>
+<section class="band" id="papers"><div class="wrap">
+<h2>The three papers</h2>
+<p class="lead">Each paper is 2 hours and 100 marks. Papers 1 and 2 split micro and macro; Paper 3 is synoptic and draws on everything.</p>
+<table class="stack"><thead><tr><th>Paper</th><th>Content</th><th>What's in it</th><th>Weight</th></tr></thead><tbody>
+<tr><td>Paper 1: Markets and business behaviour</td><td>Themes 1 and 3</td><td>Multiple-choice and short answers, a data response, and one 25-mark essay from a choice of two</td><td class="n">35%</td></tr>
+<tr><td>Paper 2: The national and global economy</td><td>Themes 2 and 4</td><td>Same structure as Paper 1, on macro and global topics</td><td class="n">35%</td></tr>
+<tr><td>Paper 3: Microeconomics and macroeconomics</td><td>All four themes</td><td>Two sections, each built around unseen data, ending in extended evaluative questions</td><td class="n">30%</td></tr>
+</tbody></table>
+<p class="note">Always check the current specification and past papers on <a href="https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/economics-a-2015.html" style="color:var(--blue)">Pearson's Economics A page</a>.</p>
+</div></section>
+
+<style>
+#themes{background:var(--card)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tab{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{width:100%;max-width:420px;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:16px;margin-bottom:16px}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.topic{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.topic h3 span{color:var(--pen);margin-right:6px}
+.topic ul{margin:0;padding-left:1.1em}.topic li{margin:.3em 0}
+.empty{color:var(--mut);padding:20px 0}
+</style>
+<section class="band" id="themes"><div class="wrap">
+<h2>Topic notes, theme by theme</h2>
+<p class="lead">The essentials for every specification area. Search across all themes for any term, such as “elasticity” or “multiplier”.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<input class="search" id="q" type="search" placeholder="Search all notes" aria-label="Search all notes">
+<div class="topics" id="topics"></div>
+</div></section>
+
+<style>
+.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.dcard{border:1px solid var(--line);border-radius:14px;padding:14px}
+.dcard svg{width:100%;height:auto;display:block}
+.dcard p{font-size:15px;color:var(--mut);margin:.5em 0 0}
+</style>
+<section class="band" id="diagrams"><div class="wrap">
+<h2>Diagrams you must be able to draw</h2>
+<p class="lead">Label both axes, every curve and every equilibrium. Shade areas and refer to them in your writing, or the diagram earns little.</p>
+<div class="dg" id="dg"></div>
+</div></section>
+
+<style>
+#formulas{background:var(--ink);color:var(--bg)}
+#formulas .lead{color:inherit;opacity:.8}
+.fx{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.f{border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:12px;padding:14px}
+.f b{display:block;font-family:Archivo}.f code{display:block;font:600 16px/1.4 "Source Sans 3";color:var(--hi);margin:.3em 0}
+:root[data-theme=light] .f code,.f code{color:light-dark(#ffe46b,#7a6510)}
+.f small{opacity:.8;font-size:14px}
+</style>
+<section class="band" id="formulas"><div class="wrap">
+<h2>Formulas and calculations</h2>
+<p class="lead">Show your working, give units, and say what the number means. A PED of −0.4 is only worth marks once you say demand is price inelastic.</p>
+<div class="fx" id="fx"></div>
+</div></section>
+
+<style>
+.fcw{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:14px}
+.fc{width:min(100%,560px);min-height:230px;border-radius:18px;border:2px solid var(--ink);background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px);background-size:100% 28px;padding:24px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer}
+.fc .term{font:800 clamp(24px,4vw,32px)/1.1 Archivo}.fc .def{font-size:18px}.fc .tag{font-size:13px;color:var(--pen);font-weight:700;margin-bottom:8px}
+.fbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.fbar select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:6px 10px}
+.prog{font-size:15px;color:var(--mut)}
+</style>
+<section class="band" id="flashcards"><div class="wrap">
+<h2>Flashcards</h2>
+<p class="lead">Say the definition out loud, then tap the card to check. Mark the ones you know; they're remembered on this device.</p>
+<div class="fcw">
+<div class="fbar"><select id="fth" aria-label="Choose theme"><option value="0">All themes</option><option value="1">Theme 1</option><option value="2">Theme 2</option><option value="3">Theme 3</option><option value="4">Theme 4</option></select>
+<label class="prog"><input type="checkbox" id="hideK"> Hide cards I know</label></div>
+<div class="fc" id="fc" tabindex="0" role="button" aria-label="Flip card"></div>
+<div class="fbar"><button class="btn" id="fPrev">Previous</button><button class="btn" id="fShuf">Shuffle</button><button class="btn pri" id="fKnow">I know this</button><button class="btn" id="fNext">Next</button></div>
+<div class="prog" id="fprog"></div>
+</div>
+</div></section>
+
+<style>
+#quiz{background:var(--card)}
+.qbox{max-width:760px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.qn{font-size:14px;color:var(--mut);font-weight:700}
+.qq{font:700 21px/1.3 Archivo;margin:.4em 0 .8em}
+.opt{display:block;width:100%;text-align:left;min-height:48px;margin:8px 0;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer}
+.opt:hover{border-color:var(--ink)}.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}.opt.wrong{border-color:var(--pen);background:color-mix(in srgb,var(--pen) 12%,transparent)}
+.why{border-left:4px solid var(--pen);padding:6px 12px;margin:12px 0;font-size:16px}
+.score{font:800 52px/1 Archivo;color:var(--pen)}
+</style>
+<section class="band" id="quiz"><div class="wrap">
+<h2>Quick-fire quiz</h2>
+<p class="lead">Multiple-choice questions in the style of Section A, across all four themes, with the reasoning after each answer.</p>
+<div class="qbox" id="qbox"></div>
+</div></section>
+
+<style>
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.tk{border-top:4px solid var(--ink);padding-top:12px}.tk h3 .ao{color:var(--pen)}
+.tk ul,.tk ol{padding-left:1.2em;margin:.3em 0}.tk li{margin:.3em 0}
+.phr{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.phr span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:15px}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+</style>
+<section class="band" id="technique"><div class="wrap">
+<h2>Exam technique: what earns the marks</h2>
+<p class="lead">Every mark scheme rewards the same four skills. Higher-mark questions need <span class="hl">all four</span>, and evaluation is where top grades are won.</p>
+<div class="tgrid">
+<div class="tk"><h3><span class="ao">AO1</span> Knowledge</h3><p>Accurate definitions and correctly labelled diagrams. Define the key term in the question in your first line.</p></div>
+<div class="tk"><h3><span class="ao">AO2</span> Application</h3><p>Use the extract: quote figures, name the market or country, calculate changes. Generic answers cap your marks.</p></div>
+<div class="tk"><h3><span class="ao">AO3</span> Analysis</h3><p>Build chains of reasoning: “this causes… which leads to… so…”. Link each step back to a diagram.</p></div>
+<div class="tk"><h3><span class="ao">AO4</span> Evaluation</h3><p>Weigh up: magnitude, time period, elasticity, assumptions, who wins and loses. Finish with a supported judgement.</p></div>
+</div>
+<div class="tgrid" style="margin-top:28px">
+<div class="tk"><h3>The 25-mark essay</h3><ol>
+<li>Define terms and set out the context in two or three lines.</li>
+<li>Write two or three analytical paragraphs, each with a diagram or data point.</li>
+<li>Evaluate every paragraph, not just at the end.</li>
+<li>Conclude with a judgement that answers the question and says what it depends on.</li>
+<li>Use about 35 to 40 minutes, including planning.</li></ol></div>
+<div class="tk"><h3>Data response</h3><ul>
+<li>Read the questions before the extracts so you know what to look for.</li>
+<li>For “explain” and “examine”, use at least one piece of evidence from the data.</li>
+<li>Check units: percentages versus percentage points, real versus nominal.</li>
+<li>Roughly a minute per mark is a sensible pace.</li></ul></div>
+<div class="tk"><h3>Multiple choice</h3><ul>
+<li>Work out the answer before reading the options.</li>
+<li>Where a mark is given for explaining your choice, define the key term and use a diagram or calculation.</li>
+<li>Rule out wrong options explicitly; that can earn marks too.</li></ul></div>
+</div>
+<h3 style="margin-top:28px">Evaluation openers</h3>
+<div class="phr"><span>It depends on the price elasticity of…</span><span>In the short run… but in the long run…</span><span>The magnitude of the effect is likely to be small because…</span><span>This assumes ceteris paribus, yet…</span><span>The time lag means…</span><span>The most significant factor is… because…</span><span>Government failure may occur if…</span><span>The data suggests… however, it covers only…</span></div>
+</div></section>
+
+<footer><div class="wrap">Built as a revision aid for the Pearson Edexcel A-level Economics A specification. Not an official Pearson resource.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- Hero supply and demand ---------- */
+const sd=$('#sd');
+const X=q=>40+q*3.4,Y=p=>290-p*2.6;
+function drawSD(){
+  const d=+$('#dS').value,s=+$('#sS').value,t=+$('#tS').value;
+  const Da=90+d,Sb=10-s;               // D: P=Da-Q ; S: P=Sb+Q
+  const Q0=(Da-Sb)/2,P0=Da-Q0;          // no-tax equilibrium
+  const Qt=Math.max(0,(Da-Sb-t)/2),Pc=Da-Qt,Pp=Pc-t;
+  const sStart=Math.max(0,-Sb);
+  const line=(q1,p1,q2,p2,c,w,da)=>`<line x1="${X(q1)}" y1="${Y(p1)}" x2="${X(q2)}" y2="${Y(p2)}" stroke="${c}" stroke-width="${w}" ${da?'stroke-dasharray="5 4"':''}/>`;
+  const poly=(pts,f,o)=>`<polygon points="${pts.map(([q,p])=>X(q)+','+Y(p)).join(' ')}" fill="${f}" opacity="${o}"/>`;
+  let g='';
+  g+=poly([[0,Da],[0,Pc],[Qt,Pc]],'var(--blue)',.18);
+  g+=poly([[0,Pp],[Qt,Pp],[Math.max(0,sStart),Math.max(0,Sb)]],'var(--ok)',.2);
+  if(t>0){g+=poly([[0,Pc],[Qt,Pc],[Qt,Pp],[0,Pp]],'var(--hi)',.75);g+=poly([[Qt,Pc],[Q0,P0],[Qt,Pp]],'var(--pen)',.35)}
+  g+=`<line x1="40" y1="290" x2="390" y2="290" stroke="var(--ink)" stroke-width="2"/><line x1="40" y1="290" x2="40" y2="10" stroke="var(--ink)" stroke-width="2"/>`;
+  g+=`<text x="30" y="16" text-anchor="end" font-size="13" fill="var(--ink)">P</text><text x="388" y="308" text-anchor="end" font-size="13" fill="var(--ink)">Q</text>`;
+  g+=line(0,Da,Math.min(100,Da),Math.max(0,Da-100),'var(--blue)',3);
+  g+=line(sStart,Math.max(0,Sb),100-Math.max(0,Sb)>0?Math.min(100,100-Sb):100,Math.min(100,Sb+100),'var(--ink)',3);
+  if(t>0)g+=line(Math.max(0,-(Sb+t)),Math.max(0,Sb+t),Math.min(100,100-Sb-t),Math.min(100,Sb+t+100),'var(--pen)',2.5,1);
+  g+=line(0,Pc,Qt,Pc,'var(--mut)',1,1)+line(Qt,0,Qt,Pc,'var(--mut)',1,1);
+  if(t>0)g+=line(0,Pp,Qt,Pp,'var(--mut)',1,1);
+  g+=`<circle cx="${X(Qt)}" cy="${Y(Pc)}" r="5" fill="var(--pen)"/>`;
+  const dq=Math.min(Da-4,92),dl=Math.max(4,Da-dq);
+  g+=`<text x="${X(dq)+6}" y="${Y(dl)-4}" font-size="14" font-weight="700" fill="var(--blue)">D</text>`;
+  const sq=Math.min(90-Math.max(0,Sb),88);
+  g+=`<text x="${X(sq)-24}" y="${Y(Math.min(98,Sb+sq))+4}" font-size="14" font-weight="700" fill="var(--ink)">S</text>`;
+  if(t>0)g+=`<text x="${X(Math.min(80,80-Sb-t))-46}" y="${Y(Math.min(98,Sb+t+Math.min(80,80-Sb-t)))+4}" font-size="13" font-weight="700" fill="var(--pen)">S + tax</text>`;
+  g+=`<text x="34" y="${Y(Pc)+4}" text-anchor="end" font-size="12" fill="var(--ink)">${Pc.toFixed(0)}</text><text x="${X(Qt)}" y="304" text-anchor="middle" font-size="12" fill="var(--ink)">${Qt.toFixed(0)}</text>`;
+  sd.innerHTML=g;
+  const CS=.5*Qt*(Da-Pc),PS=.5*Qt*(Pp-Math.max(Sb,0))+(Sb<0?0:0),TR=t*Qt,DW=.5*t*(Q0-Qt);
+  $('#read').innerHTML=`<span>Price <b>£${Pc.toFixed(0)}</b></span><span>Quantity <b>${Qt.toFixed(0)}</b></span><span style="color:var(--blue)">Consumer surplus <b>${CS.toFixed(0)}</b></span><span style="color:var(--ok)">Producer surplus <b>${Math.max(0,PS).toFixed(0)}</b></span>`+(t>0?`<span>Tax revenue <b>${TR.toFixed(0)}</b></span><span style="color:var(--pen)">Deadweight loss <b>${DW.toFixed(0)}</b></span>`:'');
+  let m=[];
+  if(d>0)m.push('Demand has increased (e.g. higher incomes or a successful advert), so price and quantity rise.');
+  if(d<0)m.push('Demand has fallen (e.g. a substitute got cheaper), so price and quantity fall.');
+  if(s>0)m.push('Supply has increased (e.g. lower costs or new technology), pushing price down and quantity up.');
+  if(s<0)m.push('Supply has fallen (e.g. higher raw material costs), pushing price up and quantity down.');
+  if(t>0)m.push(`The tax of £${t} shifts supply up. Consumers pay £${(Pc-P0).toFixed(1)} more; producers keep £${(P0-Pp).toFixed(1)} less. The yellow box is tax revenue, the red triangle the welfare loss.`);
+  $('#say').textContent=m.length?m.join(' '):'Move a slider. Blue shading is consumer surplus, green is producer surplus.';
+}
+['#dS','#sS','#tS'].forEach(i=>$(i).addEventListener('input',drawSD));drawSD();
+
+/* ---------- Topic notes ---------- */
+const TH=[
+{n:1,t:'Theme 1: Markets and market failure',topics:[
+['1.1','Nature of economics',['Scarcity: unlimited wants, finite resources (land, labour, capital, enterprise), so choices create opportunity cost.','Positive statements can be tested; normative ones are value judgements.','PPF shows maximum output combinations; points inside mean unemployed resources, an outward shift means economic growth.','Specialisation and division of labour raise productivity but need money as a medium of exchange.','Free market, command and mixed economies: Adam Smith’s invisible hand versus Marx’s critique and Hayek’s case for markets.']],
+['1.2','How markets work',['Rational decision making assumes consumers maximise utility and firms maximise profit.','Demand curves slope down; a change in price moves along the curve, other factors shift it.','PED, YED and XED measure responsiveness. PED decides tax incidence and revenue effects.','Supply and PES: time, spare capacity and stock levels make supply more elastic.','The price mechanism rations, signals and gives incentives. Consumer and producer surplus measure welfare.','Indirect taxes (specific and ad valorem) and subsidies: incidence falls most on the more inelastic side.','Behavioural economics: bounded rationality, bounded self-control, rules of thumb, anchoring, social norms, altruism and fairness; nudges and choice architecture.']],
+['1.3','Market failure',['Market failure is a misallocation of resources, where social welfare is not maximised.','Externalities: negative (pollution) and positive (education) in production or consumption. Welfare loss lies between MSC and MSB.','Public goods are non-rival and non-excludable, so the free-rider problem means they are under-provided.','Information gaps: asymmetric information leads to over-consumption of demerit goods and under-consumption of merit goods.']],
+['1.4','Government intervention',['Indirect taxes and subsidies internalise externalities but need accurate valuation.','Maximum prices (rent controls) cause shortages; minimum prices (minimum unit pricing on alcohol) cause surpluses.','Tradable pollution permits cap total emissions and let the market find the cheapest cuts.','State provision, information provision and regulation as alternatives.','Government failure: distorted price signals, unintended consequences, excessive admin costs, information gaps.']]]},
+{n:2,t:'Theme 2: The UK economy',topics:[
+['2.1','Measures of economic performance',['Economic growth: change in real GDP; use per capita and PPP for comparisons. Limits of GDP for living standards.','Inflation measured by CPI (Bank of England target 2%) and RPI. Causes: demand-pull and cost-push. Deflation risks.','Unemployment: claimant count versus Labour Force Survey (ILO) measure. Types: frictional, structural, cyclical, seasonal.','Balance of payments: current account (trade in goods and services, primary and secondary income) and financial account.']],
+['2.2','Aggregate demand',['AD = C + I + G + (X − M).','Consumption depends on income, interest rates, wealth effects and confidence. MPC and MPS.','Investment depends on interest rates, expectations, business confidence and the accelerator.','Net trade depends on real incomes abroad, exchange rates and non-price competitiveness.']],
+['2.3','Aggregate supply',['SRAS shifts with costs of production: wages, raw materials, energy, taxes.','LRAS shifts with quantity and quality of factors of production, technology and institutions.','Classical LRAS is vertical at full employment; Keynesian LRAS is flat with spare capacity and steepens near full capacity.']],
+['2.4','National income',['Circular flow of income; injections (I, G, X) and withdrawals (S, T, M).','Equilibrium where AD = AS, or injections equal withdrawals.','The multiplier: an injection causes a larger final change in income. k = 1 / MPW.','Size of the multiplier falls with higher taxes, imports and saving.']],
+['2.5','Economic growth',['Actual growth (using spare capacity) versus potential growth (LRAS shift).','Output gaps: positive (above trend, inflationary) and negative (below trend, unemployment).','Trade cycle: boom, recession, recovery; a recession is two consecutive quarters of negative growth.','Costs and benefits of growth: living standards and tax revenue versus inflation, inequality and the environment.']],
+['2.6','Macro objectives and policies',['Objectives: growth, low unemployment, low and stable inflation, balance of payments equilibrium, balanced budget, environment, income equality.','Monetary policy: the MPC sets Bank Rate; also quantitative easing. Transmission takes 18 to 24 months.','Fiscal policy: government spending and taxation; automatic stabilisers versus discretionary policy.','Supply-side policies: market-based (tax cuts, deregulation) and interventionist (education, infrastructure).','Conflicts: the Phillips curve trade-off between inflation and unemployment; growth versus the current account.']]]},
+{n:3,t:'Theme 3: Business behaviour and the labour market',topics:[
+['3.1','Size and types of firms',['Firms grow for economies of scale, market power and lower risk; some stay small because of niche markets or owner preference.','Principal–agent problem: owners (shareholders) and managers may have different objectives.','Public versus private sector; profit versus not-for-profit organisations.']],
+['3.2','Business growth',['Organic growth versus mergers and takeovers.','Horizontal (same stage), vertical forward or backward (different stages), conglomerate (unrelated markets).','Constraints on growth: size of market, finance, owner objectives, regulation.','Demergers happen when diseconomies of scale or lack of synergy appear.']],
+['3.3','Business objectives',['Profit maximisation: MC = MR.','Revenue maximisation: MR = 0.','Sales maximisation: AC = AR (normal profit).','Satisficing: making enough profit to keep shareholders happy while pursuing other goals.']],
+['3.4','Revenues, costs and profits',['TR = P × Q; AR = TR / Q; MR is the change in TR from one more unit.','Short run: law of diminishing returns. Long run: internal economies (technical, purchasing, financial, managerial) and diseconomies of scale.','Normal profit where AR = AC; supernormal profit where AR > AC.','Short-run shutdown if AR < AVC; long-run exit if AR < AC.']],
+['3.5','Market structures',['Efficiency: allocative (P = MC), productive (lowest AC), dynamic and X-efficiency.','Perfect competition: many firms, homogeneous goods, no barriers; only normal profit in the long run.','Monopolistic competition: differentiated products, low barriers; normal profit long run.','Oligopoly: interdependence, concentration ratios, collusion, game theory, kinked demand and price rigidity.','Monopoly: price maker, barriers to entry, supernormal profit; possible natural monopoly and price discrimination.','Monopsony: a single large buyer driving down prices paid to suppliers or workers.','Contestability: low sunk costs and free entry keep incumbents’ prices down.']],
+['3.6','Labour market',['Demand for labour is derived; determined by MRP = MPP × MR.','Supply of labour depends on wages, conditions, training and migration.','Elasticity of labour demand and supply; wage determination in competitive and non-competitive markets.','Government intervention: National Minimum Wage, maximum wages, public sector pay. Monopsony employers and trade unions.']],
+['3.7','Government intervention',['Competition policy: the CMA controls mergers, monopolies and collusion.','Regulation of utilities: price caps (RPI − X), performance targets.','Promoting competition and contestability: deregulation, competitive tendering, privatisation.','Protecting suppliers and employees; impact on efficiency and consumers. Regulatory capture and asymmetric information limit success.']]]},
+{n:4,t:'Theme 4: A global perspective',topics:[
+['4.1','International economics',['Globalisation: falling transport costs, technology, TNCs, trade liberalisation.','Absolute and comparative advantage; assumptions and limits of the theory.','Terms of trade = index of export prices / index of import prices × 100.','Trading blocs: FTAs, customs unions, common markets, monetary unions. Role of the WTO.','Protectionism: tariffs, quotas, subsidies, non-tariff barriers.','Balance of payments deficits and surpluses; exchange rate systems (floating, fixed, managed).','International competitiveness: unit labour costs, productivity, exchange rates.']],
+['4.2','Poverty and inequality',['Absolute poverty versus relative poverty.','Inequality of income and wealth; Lorenz curve and Gini coefficient.','Causes: education, skills, discrimination, tax and benefit systems, globalisation.','Kuznets curve: inequality may rise then fall as countries develop.']],
+['4.3','Emerging and developing economies',['Measures of development: HDI (health, education, income) and other indicators.','Barriers: primary product dependency, savings gap, debt, corruption, infrastructure, capital flight.','Market-oriented strategies: trade liberalisation, FDI, removal of subsidies, microfinance.','Interventionist strategies: infrastructure, human capital, protectionism, buffer stocks. Role of aid, NGOs, the World Bank and IMF.']],
+['4.4','The financial sector',['Roles: saving, lending, market for equities, forward markets for currencies and commodities.','Market failure: asymmetric information, moral hazard, speculation and bubbles, externalities, market rigging.','Central banks: monetary policy, lender of last resort, regulation of the banking system.']],
+['4.5','Role of the state',['Public expenditure: current versus capital spending; effects on productivity, living standards and crowding out.','Taxation: progressive, proportional and regressive; the Laffer curve.','Public sector finances: deficit versus national debt; factors affecting their size.','Macro policies in a global context: tackling deficits, inflation, inequality and financial instability; external shocks.']]]}];
+let cur=1;
+const tabs=$('#tabs');tabs.innerHTML=TH.map(t=>`<button class="tab" role="tab" data-n="${t.n}" aria-selected="${t.n===1}">Theme ${t.n}</button>`).join('');
+function renderTopics(){
+  const q=$('#q').value.trim().toLowerCase();
+  const list=[];TH.forEach(t=>{if(q||t.n===cur)t.topics.forEach(tp=>{const pts=q?tp[2].filter(p=>(tp[1]+' '+p).toLowerCase().includes(q)):tp[2];if(pts.length)list.push([tp[0],tp[1],q&&!tp[1].toLowerCase().includes(q)?pts:tp[2]])})});
+  $('#topics').innerHTML=list.length?list.map(([c,n,p])=>`<article class="topic"><h3><span>${c}</span>${esc(n)}</h3><ul>${p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join(''):'<p class="empty">No notes match that search. Try a shorter word.</p>';
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cur=+b.dataset.n;$('#q').value='';tabs.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));renderTopics()});
+$('#q').addEventListener('input',renderTopics);renderTopics();
+
+/* ---------- Diagrams ---------- */
+const ax=(xl,yl)=>`<line x1="34" y1="210" x2="290" y2="210" stroke="var(--ink)" stroke-width="2"/><line x1="34" y1="210" x2="34" y2="14" stroke="var(--ink)" stroke-width="2"/><text x="28" y="22" text-anchor="end" font-size="12" fill="var(--ink)">${yl}</text><text x="290" y="226" text-anchor="end" font-size="12" fill="var(--ink)">${xl}</text>`;
+const L=(a,b,c,d,col='var(--ink)',w=2.5,da)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}" ${da?'stroke-dasharray="4 4"':''}/>`;
+const T=(x,y,s,col='var(--ink)',a='start')=>`<text x="${x}" y="${y}" font-size="12" font-weight="700" fill="${col}" text-anchor="${a}">${s}</text>`;
+const DG=[
+['Negative production externality',ax('Q','P/C')+`<polygon points="130,110 160,128 160,92" fill="var(--pen)" opacity=".35"/>`+L(50,40,260,190,'var(--blue)')+T(262,190,'MPB=MSB','var(--blue)','end')+L(50,180,250,40)+T(252,52,'MSC')+L(50,200,250,80)+T(252,80,'MPC')+L(34,110,130,110,'var(--mut)',1,1)+L(130,110,130,210,'var(--mut)',1,1)+L(160,128,160,210,'var(--mut)',1,1)+T(130,224,'Q*','var(--ink)','middle')+T(160,224,'Qm','var(--ink)','middle'),'The free market produces Qm, where MPC = MPB. The social optimum is Q*, where MSC = MSB. The red triangle is the welfare loss.'],
+['AD/AS: an increase in AD',ax('Real GDP','PL')+L(60,40,220,200,'var(--blue)')+T(220,196,'AD₁','var(--blue)')+L(100,40,260,200,'var(--pen)')+T(262,196,'AD₂','var(--pen)')+L(60,190,260,50)+T(262,56,'SRAS')+L(130,141,130,210,'var(--mut)',1,1)+L(150,127,150,210,'var(--mut)',1,1)+L(34,141,130,141,'var(--mut)',1,1)+L(34,127,150,127,'var(--mut)',1,1)+T(130,224,'Y₁','var(--ink)','middle')+T(156,224,'Y₂','var(--ink)','middle'),'A rise in C, I, G or net exports shifts AD right. Real GDP and the price level both rise; the split depends on how much spare capacity there is.'],
+['Monopoly profit maximisation',ax('Q','P/C')+`<rect x="34" y="80" width="96" height="40" fill="var(--hi)" opacity=".8"/>`+L(40,30,280,200,'var(--blue)')+T(270,186,'AR=D','var(--blue)','end')+L(40,30,170,200,'var(--blue)',2,1)+T(172,206,'MR','var(--blue)')+`<path d="M60 150 Q130 90 250 60" stroke="var(--pen)" stroke-width="2.5" fill="none"/>`+T(250,56,'MC','var(--pen)')+`<path d="M60 90 Q130 140 250 90" stroke="var(--ink)" stroke-width="2.5" fill="none"/>`+T(252,94,'AC')+L(130,80,130,210,'var(--mut)',1,1)+L(34,80,130,80,'var(--mut)',1,1)+T(130,224,'Qm','var(--ink)','middle')+T(30,84,'Pm','var(--ink)','end'),'Output where MC = MR, price read off the AR curve. The yellow area is supernormal profit, which barriers to entry protect.'],
+['Maximum price (price ceiling)',ax('Q','P')+L(50,40,250,200,'var(--blue)')+T(252,200,'D','var(--blue)')+L(50,200,250,40)+T(252,46,'S')+L(34,160,260,160,'var(--pen)',2.5)+T(262,156,'Pmax','var(--pen)')+L(112,160,112,210,'var(--mut)',1,1)+L(187,160,187,210,'var(--mut)',1,1)+T(112,224,'Qs','var(--ink)','middle')+T(187,224,'Qd','var(--ink)','middle')+T(150,178,'shortage','var(--pen)','middle'),'A legal maximum set below equilibrium, such as a rent control, creates excess demand (Qd − Qs). Expect queues, black markets and lower quality.'],
+['Lorenz curve',`<line x1="34" y1="210" x2="230" y2="210" stroke="var(--ink)" stroke-width="2"/><line x1="34" y1="210" x2="34" y2="14" stroke="var(--ink)" stroke-width="2"/><polygon points="34,210 230,14 230,14" fill="none"/><path d="M34 210 Q170 200 230 14 Z" fill="var(--hi)" opacity=".7"/>`+L(34,210,230,14)+`<path d="M34 210 Q170 200 230 14" stroke="var(--pen)" stroke-width="2.5" fill="none"/>`+T(110,104,'Line of equality','var(--ink)','end')+T(170,170,'Lorenz curve','var(--pen)')+T(228,226,'% population','var(--ink)','end')+T(40,22,'% income'),'The further the curve bows from the line of equality, the more unequal the distribution. Gini = shaded area / whole triangle under the line.'],
+['Kinked demand curve (oligopoly)',ax('Q','P')+L(50,40,140,100,'var(--blue)')+L(140,100,220,200,'var(--blue)')+T(222,200,'D','var(--blue)')+L(50,60,140,120,'var(--blue)',2,1)+L(140,150,190,210,'var(--blue)',2,1)+L(140,120,140,150,'var(--blue)',2,1)+T(196,206,'MR','var(--blue)')+`<path d="M70 190 Q140 150 230 50" stroke="var(--pen)" stroke-width="2.5" fill="none"/>`+T(232,50,'MC','var(--pen)')+L(34,100,140,100,'var(--mut)',1,1)+T(30,104,'P','var(--ink)','end'),'Rivals match a price cut but ignore a rise, so demand is elastic above the kink and inelastic below. MC can shift within the MR gap with no change in price.']
+];
+$('#dg').innerHTML=DG.map(([t,s,p])=>`<figure class="dcard" style="margin:0"><h3>${t}</h3><svg viewBox="0 0 300 232" role="img" aria-label="${t}">${s}</svg><p>${p}</p></figure>`).join('');
+
+/* ---------- Formulas ---------- */
+const FX=[['Price elasticity of demand','PED = %ΔQd ÷ %ΔP','Below 1 (ignoring sign) is inelastic; a price rise then increases revenue.'],['Income elasticity of demand','YED = %ΔQd ÷ %ΔY','Negative: inferior. 0 to 1: normal necessity. Above 1: luxury.'],['Cross elasticity of demand','XED = %ΔQd of A ÷ %ΔP of B','Positive: substitutes. Negative: complements.'],['Price elasticity of supply','PES = %ΔQs ÷ %ΔP','Above 1 is elastic; usually rises over time.'],['Percentage change','(new − old) ÷ old × 100','Not the same as a change in percentage points.'],['Multiplier','k = 1 ÷ (1 − MPC) = 1 ÷ MPW','MPW = MPS + MPT + MPM.'],['Index numbers','value ÷ base value × 100','Base year = 100.'],['Real value','nominal ÷ price index × 100','Removes the effect of inflation.'],['Unemployment rate','unemployed ÷ labour force × 100','Labour force = employed + unemployed.'],['Terms of trade','export price index ÷ import price index × 100','Above 100 means an improvement.'],['Concentration ratio','combined market share of the largest n firms','A 4-firm ratio above 60% suggests oligopoly.'],['Profit and revenue','Profit = TR − TC;  TR = P × Q','Normal profit: AR = AC.'],['Marginal revenue product','MRP = MPP × MR','Firms hire until MRP = marginal cost of labour.'],['Gini coefficient','A ÷ (A + B)','0 is perfect equality, 1 is complete inequality.']];
+$('#fx').innerHTML=FX.map(([a,b,c])=>`<div class="f"><b>${a}</b><code>${b}</code><small>${c}</small></div>`).join('');
+
+/* ---------- Flashcards ---------- */
+const FC=[[1,'Opportunity cost','The value of the next best alternative forgone.'],[1,'Ceteris paribus','All other things being equal; used to isolate one change.'],[1,'Consumer surplus','The difference between what consumers are willing to pay and what they actually pay.'],[1,'Merit good','A good that would be under-consumed in a free market, partly due to information gaps, e.g. education.'],[1,'Demerit good','A good that would be over-consumed in a free market, e.g. cigarettes.'],[1,'Public good','A good that is non-rival and non-excludable, e.g. street lighting.'],[1,'Free-rider problem','People benefit from a good without paying, so the market under-provides it.'],[1,'Asymmetric information','When one party to a transaction knows more than the other.'],[1,'Government failure','When intervention leads to a net welfare loss.'],[1,'Bounded rationality','Decisions are limited by information, time and the brain’s ability to process.'],[1,'Incidence of tax','How the burden of a tax is shared between consumers and producers.'],[2,'Real GDP','The value of output adjusted for inflation.'],[2,'Inflation','A sustained rise in the general price level, measured in the UK by CPI.'],[2,'Demand-pull inflation','Inflation caused by AD growing faster than AS.'],[2,'Cost-push inflation','Inflation caused by rising costs of production shifting SRAS left.'],[2,'Output gap','The difference between actual and potential output.'],[2,'Multiplier effect','An injection leads to a larger final increase in national income.'],[2,'Automatic stabilisers','Spending and taxes that change with the cycle without new decisions, e.g. benefits.'],[2,'Supply-side policy','A policy that aims to increase LRAS, e.g. spending on education and training.'],[2,'Current account','Records trade in goods and services, primary income and secondary income.'],[3,'Economies of scale','Falling long-run average costs as output increases.'],[3,'Normal profit','The minimum profit needed to keep resources in their current use; where AR = AC.'],[3,'Allocative efficiency','Where P = MC; resources match consumer preferences.'],[3,'Productive efficiency','Producing at the lowest point of the average cost curve.'],[3,'Barriers to entry','Obstacles that stop new firms entering a market, e.g. sunk costs or patents.'],[3,'Contestable market','A market with free entry and exit and low sunk costs.'],[3,'Monopsony','A market with a single dominant buyer.'],[3,'Derived demand','Demand for a factor that depends on demand for the good it produces.'],[3,'Price discrimination','Charging different prices to different consumers for the same good, not based on cost.'],[4,'Comparative advantage','Producing a good at a lower opportunity cost than another country.'],[4,'Terms of trade','The ratio of a country’s export prices to its import prices.'],[4,'Customs union','A free trade area with a common external tariff.'],[4,'Relative poverty','Income below a set proportion (often 60%) of median income.'],[4,'Human Development Index','A composite measure of health, education and income.'],[4,'Moral hazard','Taking greater risks because someone else bears the cost.'],[4,'Fiscal deficit','When government spending exceeds tax revenue in one year.'],[4,'Laffer curve','Shows that beyond some rate, higher tax rates reduce tax revenue.']];
+let known=new Set(store.get('econ-known',[])),deck=[],fi=0,flip=false;
+function buildDeck(){const th=+$('#fth').value;deck=FC.map((c,i)=>i).filter(i=>(!th||FC[i][0]===th)&&!($('#hideK').checked&&known.has(i)));fi=0;flip=false;showCard()}
+function showCard(){
+  const el=$('#fc');
+  if(!deck.length){el.innerHTML='<div class="term">All done here</div><div class="def">You’ve marked every card in this set as known. Untick “Hide cards I know” to go again.</div>';$('#fprog').textContent=`${known.size} of ${FC.length} cards known`;return}
+  const [th,t,d]=FC[deck[fi]];
+  el.innerHTML=`<div class="tag">Theme ${th}${known.has(deck[fi])?' · known':''}</div>`+(flip?`<div class="def">${esc(d)}</div>`:`<div class="term">${esc(t)}</div><div class="prog" style="margin-top:10px">Tap to reveal</div>`);
+  $('#fprog').textContent=`Card ${fi+1} of ${deck.length} · ${known.size} of ${FC.length} known`;
+}
+const step=n=>{if(!deck.length)return;fi=(fi+n+deck.length)%deck.length;flip=false;showCard()};
+$('#fc').addEventListener('click',()=>{flip=!flip;showCard()});
+$('#fc').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip=!flip;showCard()}if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+$('#fNext').onclick=()=>step(1);$('#fPrev').onclick=()=>step(-1);
+$('#fShuf').onclick=()=>{for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}fi=0;flip=false;showCard()};
+$('#fKnow').onclick=()=>{if(!deck.length)return;known.add(deck[fi]);store.set('econ-known',[...known]);if($('#hideK').checked){deck.splice(fi,1);if(fi>=deck.length)fi=0;flip=false;showCard()}else step(1)};
+$('#fth').onchange=buildDeck;$('#hideK').onchange=buildDeck;buildDeck();
+
+/* ---------- Quiz ---------- */
+const QZ=[
+['A good has a PED of −0.4. Which statement is correct?',['Demand is price elastic','Demand is price inelastic','The good is inferior','A price rise will reduce total revenue'],1,'|−0.4| is less than 1, so demand is price inelastic: a price rise increases total revenue.'],
+['A good with a negative income elasticity of demand is:',['A luxury','A normal good','An inferior good','A complement'],2,'Demand falls as income rises, which defines an inferior good.'],
+['An indirect tax is placed on a good with very inelastic demand. The burden falls mainly on:',['Producers','Consumers','The government','Workers'],1,'Consumers are unresponsive to price, so producers can pass most of the tax on.'],
+['A good that is non-rival and non-excludable is a:',['Merit good','Public good','Private good','Demerit good'],1,'Those two characteristics define a pure public good, leading to the free-rider problem.'],
+['A firm maximises profit where:',['MC = MR','AC = AR','MR = 0','AR = AVC'],0,'Producing until the last unit adds as much to revenue as to cost maximises profit.'],
+['In the short run, a firm should shut down if:',['AR < AC','AR < AVC','MR < MC','TR < TC'],1,'If price does not cover average variable cost, producing adds to losses compared with stopping.'],
+['If the marginal propensity to withdraw is 0.25, the multiplier is:',['0.25','1.33','4','2.5'],2,'k = 1 ÷ MPW = 1 ÷ 0.25 = 4.'],
+['A rise in Bank Rate is most likely to:',['Increase consumer borrowing','Cause the pound to depreciate','Reduce aggregate demand','Increase investment'],2,'Higher borrowing costs and more incentive to save reduce C and I, so AD falls. The pound tends to appreciate.'],
+['Which is an interventionist supply-side policy?',['Cutting corporation tax','Spending more on apprenticeships','Raising Bank Rate','Raising VAT'],1,'Government spending on training raises labour productivity and shifts LRAS right.'],
+['A car manufacturer buys a tyre producer. This is:',['Horizontal integration','Forward vertical integration','Backward vertical integration','Conglomerate integration'],2,'The car maker takes over a supplier at an earlier stage of production.'],
+['The kinked demand curve model helps to explain:',['Price wars in perfect competition','Price rigidity in oligopoly','Natural monopoly','Price discrimination'],1,'Rivals match cuts but not rises, so firms keep prices stable.'],
+['Country A has a comparative advantage in a good when it:',['Produces more of it than B','Has a lower opportunity cost of producing it','Has more workers','Exports more of it'],1,'Comparative advantage is about lower opportunity cost, not total output.'],
+['A Gini coefficient of 0 means:',['Complete inequality','Perfect equality','No data','Absolute poverty'],1,'The Lorenz curve would lie on the line of equality.'],
+['Demand for labour rises when:',['Wages rise','The MRP of labour rises','Unemployment benefits rise','Income tax rises'],1,'Labour demand is derived; higher productivity or product price raises MRP and shifts demand right.'],
+['A maximum price set below equilibrium leads to:',['Excess supply','Excess demand','A rise in quantity supplied','Higher producer surplus'],1,'At the lower price, quantity demanded exceeds quantity supplied: a shortage.'],
+['The terms of trade index rises from 100 to 110. This means:',['Export prices have risen relative to import prices','The current account has improved','The exchange rate has fallen','Imports have become cheaper to produce'],0,'The index compares export with import prices. The current account effect depends on elasticities.']];
+let qi=0,sc=0,ord=[];
+function qStart(){ord=QZ.map((_,i)=>i).sort(()=>Math.random()-.5);qi=0;sc=0;qShow()}
+function qShow(){
+  const b=$('#qbox');
+  if(qi>=ord.length){const best=Math.max(store.get('econ-best',0),sc);store.set('econ-best',best);
+    b.innerHTML=`<div class="qn">Finished</div><div class="score">${sc} / ${ord.length}</div><p>${sc>=13?'Excellent. Move on to timed essay practice.':sc>=9?'Solid. Revisit the notes for the ones you missed.':'Worth another look at the theme notes and flashcards, then try again.'} Best on this device: ${best} / ${ord.length}.</p><button class="btn pri" id="qAgain">Try again</button>`;$('#qAgain').onclick=qStart;return}
+  const [q,o]=QZ[ord[qi]];
+  b.innerHTML=`<div class="qn">Question ${qi+1} of ${ord.length} · Score ${sc}</div><div class="qq">${esc(q)}</div>${o.map((x,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}. ${esc(x)}</button>`).join('')}<div id="qf"></div>`;
+  b.querySelectorAll('.opt').forEach(x=>x.onclick=()=>qAns(+x.dataset.i));
+}
+function qAns(i){
+  const [,,c,w]=QZ[ord[qi]];const os=$('#qbox').querySelectorAll('.opt');
+  os.forEach((x,j)=>{x.disabled=true;if(j===c)x.classList.add('right');else if(j===i)x.classList.add('wrong')});
+  if(i===c)sc++;
+  $('#qf').innerHTML=`<div class="why"><b>${i===c?'Correct.':'Not quite.'}</b> ${esc(w)}</div><button class="btn pri" id="qNext">${qi+1<ord.length?'Next question':'See score'}</button>`;
+  $('#qNext').onclick=()=>{qi++;qShow()};$('#qNext').focus();
+}
+qStart();
+}
+</script>
+</body>
+</html>
